@@ -8,7 +8,7 @@ Use Python 3.10 or newer and install `pip install -r requirements.txt`. QLoRA tr
 
 ## Dataset and training
 
-The bundled IoT-SQL dataset contains 599 pairs. The schema-stratified split uses seed 42 and contains 479 training and 120 test records. The bundled IR supports 598 records (478 training and 120 test). Unsupported training targets are skipped, as are targets exceeding the sequence length.
+The bundled IoT-SQL dataset contains 599 pairs. The schema-stratified split uses seed 42 and contains 479 training and 120 test records.
 
 ```bash
 python run.py prepare --data data/final_cleaned_dataset.jsonl --out data/processed --seed 42
