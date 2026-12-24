@@ -1,0 +1,9 @@
+sqlglot>=25
+# Stage 1 training / inference (GPU box)
+torch
+transformers>=4.44
+peft>=0.12
+bitsandbytes>=0.43
+accelerate>=0.33
+# Edge deployment (Raspberry Pi, CPU-only GGUF)
+# llama-cpp-python

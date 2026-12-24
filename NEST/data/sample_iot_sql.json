@@ -1,0 +1,134 @@
+[
+ {
+  "question": "List all source IPs in the HTTP log.",
+  "sql": "SELECT id_orig_h FROM http_log"
+ },
+ {
+  "question": "List distinct destination ports in CONN_LOG.",
+  "sql": "SELECT DISTINCT id_resp_p FROM conn_log"
+ },
+ {
+  "question": "How many records are in DNS_LOG?",
+  "sql": "SELECT COUNT(*) FROM dns_log"
+ },
+ {
+  "question": "How many HTTP requests used the GET method?",
+  "sql": "SELECT COUNT(1) FROM http_log WHERE method = 'GET'"
+ },
+ {
+  "question": "Which notices in WEIRD_LOG appear at least 6 times?",
+  "sql": "SELECT notice FROM weird_log GROUP BY notice HAVING COUNT(notice) >= 6"
+ },
+ {
+  "question": "Show the top 5 source IPs in CONN_LOG by number of connections.",
+  "sql": "SELECT id_orig_h, COUNT(*) AS freq FROM conn_log GROUP BY id_orig_h ORDER BY freq DESC LIMIT 5"
+ },
+ {
+  "question": "What is the average duration of connections in CONN_LOG?",
+  "sql": "SELECT AVG(duration) FROM conn_log"
+ },
+ {
+  "question": "List source IPs in NTP_LOG with stratum greater than 2.",
+  "sql": "SELECT id_orig_h FROM ntp_log WHERE stratum > 2"
+ },
+ {
+  "question": "Find all destination IPs in DNS_LOG where the query type name is A.",
+  "sql": "SELECT id_resp_h FROM dns_log WHERE qtype_name = 'A'"
+ },
+ {
+  "question": "How many connections have a protocol of tcp and destination port 80?",
+  "sql": "SELECT COUNT(*) FROM conn_log WHERE proto = 'tcp' AND id_resp_p = 80"
+ },
+ {
+  "question": "List the hostnames in HTTP_LOG with status code not equal to 200.",
+  "sql": "SELECT host FROM http_log WHERE status_code != 200"
+ },
+ {
+  "question": "Which source IPs in SSL_LOG appear more than 3 times?",
+  "sql": "SELECT id_orig_h FROM ssl_log GROUP BY id_orig_h HAVING COUNT(*) > 3"
+ },
+ {
+  "question": "Find source IPs in NTP_LOG that also appear with hostname 'r00ts.truthdealmodz.' in HTTP_LOG.",
+  "sql": "SELECT DISTINCT n.id_orig_h FROM ntp_log n JOIN http_log h ON n.id_orig_h = h.id_orig_h WHERE h.host = 'r00ts.truthdealmodz.'"
+ },
+ {
+  "question": "List source IPs from CONN_LOG and DNS_LOG that share the same source IP and query is 'example.com'.",
+  "sql": "SELECT c.id_orig_h FROM conn_log c, dns_log d WHERE c.id_orig_h = d.id_orig_h AND d.query = 'example.com'"
+ },
+ {
+  "question": "Show connections in CONN_LOG between 1530000000 and 1540000000.",
+  "sql": "SELECT uid FROM conn_log WHERE ts >= 1530000000 AND ts <= 1540000000"
+ },
+ {
+  "question": "How many FTP commands are logged per user in FTP_LOG?",
+  "sql": "SELECT user, COUNT(*) FROM ftp_log GROUP BY user"
+ },
+ {
+  "question": "List the files in FILES_LOG with mime type text/plain ordered by seen bytes ascending.",
+  "sql": "SELECT filename FROM files_log WHERE mime_type = 'text/plain' ORDER BY seen_bytes ASC"
+ },
+ {
+  "question": "What are the maximum root delay values in NTP_LOG?",
+  "sql": "SELECT MAX(root_delay) FROM ntp_log"
+ },
+ {
+  "question": "How many distinct source IPs are in DHCP_LOG?",
+  "sql": "SELECT COUNT(DISTINCT id_orig_h) FROM dhcp_log"
+ },
+ {
+  "question": "Which analyzers in DPD_LOG appear at least 2 times?",
+  "sql": "SELECT analyzer FROM dpd_log GROUP BY analyzer HAVING COUNT(*) >= 2"
+ },
+ {
+  "question": "Show the average temperature per building in SENSOR_READINGS.",
+  "sql": "SELECT building_id, AVG(temperature) FROM sensor_readings GROUP BY building_id"
+ },
+ {
+  "question": "List notes in NOTICE_LOG that are not null.",
+  "sql": "SELECT note FROM notice_log WHERE note IS NOT NULL"
+ },
+ {
+  "question": "List the URIs in HTTP_LOG whose user agent is like Mozilla.",
+  "sql": "SELECT uri FROM http_log WHERE user_agent LIKE '%Mozilla%'"
+ },
+ {
+  "question": "Show the source IPs in CONN_LOG with service in dns or http.",
+  "sql": "SELECT id_orig_h FROM conn_log WHERE service IN ('dns','http')"
+ },
+ {
+  "question": "List source IPs in WEIRD_LOG that are also in CONN_LOG.",
+  "sql": "SELECT id_orig_h FROM weird_log WHERE id_orig_h IN (SELECT id_orig_h FROM conn_log)"
+ },
+ {
+  "question": "List destination IPs in DNS_LOG where rcode is 0 or 3.",
+  "sql": "SELECT id_resp_h FROM dns_log WHERE rcode = 0 OR rcode = 3"
+ },
+ {
+  "question": "List all weird names in WEIRD_LOG for source IP 192.168.1.5.",
+  "sql": "SELECT name FROM weird_log WHERE id_orig_h = '192.168.1.5'"
+ },
+ {
+  "question": "How many SSL connections were established?",
+  "sql": "SELECT COUNT(*) FROM ssl_log WHERE established = 'T'"
+ },
+ {
+  "question": "Count the HTTP requests per method ordered by most common.",
+  "sql": "SELECT method, COUNT(*) AS c FROM http_log GROUP BY method ORDER BY c DESC"
+ },
+ {
+  "question": "Show the total number of bytes sent by the originator in CONN_LOG per source IP.",
+  "sql": "SELECT id_orig_h, SUM(orig_bytes) FROM conn_log GROUP BY id_orig_h"
+ },
+ {
+  "question": "Which source IPs in CONN_LOG appear at most 4 times?",
+  "sql": "SELECT id_orig_h FROM conn_log GROUP BY id_orig_h HAVING COUNT(*) <= 4"
+ },
+ {
+  "question": "List the lowest 3 stratum values in NTP_LOG.",
+  "sql": "SELECT stratum FROM ntp_log ORDER BY stratum ASC LIMIT 3"
+ },
+ {
+  "question": "Does any record exist in HTTP_LOG with method POST?",
+  "sql": "SELECT EXISTS(SELECT 1 FROM http_log WHERE method = 'POST')"
+ }
+]
