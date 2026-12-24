@@ -1,4 +1,4 @@
-# NEST: Neuro-symbolic natural language to SQL
+NEST: Neuro-symbolic natural language to SQL
 
 NEST uses offline SQL-to-IR canonicalization (Stage 0), neural IR generation (Stage 1), symbolic validation and repair (Stage 2), and deterministic parameterized SQL compilation (Stage 3).
 
